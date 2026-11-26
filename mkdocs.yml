@@ -1,0 +1,8 @@
+site_name: Huss Video Reference
+site_description: Technical documentation for single-photo 9:16 720p AI lip-sync video workflows.
+theme:
+  name: readthedocs
+nav:
+  - Overview: index.md
+  - 6-Beat Timing & Script: script-timing.md
+  - Privacy & One-Time Packs: privacy-pricing.md
