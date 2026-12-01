@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dafa6.github.io/wan40-studio-notes/sitemap.xml
