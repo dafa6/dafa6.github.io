@@ -1,0 +1,8 @@
+site_name: Wan 4.0 AI Studio Reference
+site_description: Technical documentation for Wan 3.0 & Wan 4.0 single-take 1080p video generation, 5 multimodal inputs, and billing rules.
+theme:
+  name: readthedocs
+nav:
+  - Overview: index.md
+  - Multimodal Input Matrix: inputs-matrix.md
+  - Pricing & Failure Refunds: pricing-refunds.md
