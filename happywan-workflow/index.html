@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HappyWan vs. Shorter Clip Generators: Extending and Editing Inside a 45-Second Ceiling</title>
+<meta name="description" content="Technical breakdown of shared input-plus-output duration ceilings, 70-asset multimodal references, and browser-side preflight validation in HappyWan.">
+<link rel="canonical" href="https://dafa6.github.io/happywan-workflow/">
+<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.75;color:#1f2328}a{color:#0969da}table{border-collapse:collapse;width:100%;margin:18px 0}th,td{border:1px solid #d0d7de;padding:8px 10px;text-align:left}th{background:#f6f8fa}footer{margin-top:44px;padding-top:16px;border-top:1px solid #d0d7de;font-size:.88rem;color:#57606a}</style>
+</head><body>
+<h1>Extending and Editing Video Inside a 45-Second Shared Ceiling</h1>
+<p>When teams move from 15-second clip generators to longer single-pass video models, one architectural detail matters immediately: <strong>extension ceilings are shared between input footage and newly generated seconds</strong>. Uploading a 14-second clip to a 30-second model leaves only 16 seconds of new runway; under HappyWan's 45-second ceiling, the same clip leaves 31 seconds of forward or backward extension—nearly double the creative margin.</p>
+<table>
+  <thead><tr><th>Model Generation</th><th>Max Single Pass</th><th>Max Multimodal References</th><th>21:9 Cinema</th></tr></thead>
+  <tbody>
+    <tr><td>HappyHorse 1.1</td><td>15 seconds</td><td>9 images</td><td>Yes</td></tr>
+    <tr><td>Wan 3.0</td><td>30 seconds</td><td>20 files (+ PDF/URL)</td><td>No</td></tr>
+    <tr><td>HappyWan (Dec 2026)</td><td>45 seconds</td><td>70 files (50 img, 10 vid, 10 audio)</td><td>Yes (2206×946)</td></tr>
+  </tbody>
+</table>
+<h2>Practical Browser Execution Without Cloud Setup</h2>
+<p>Instead of wiring up Alibaba Cloud Model Studio credentials or local GPU runners (HappyWan has no announced open weights), creators can run <code>happywan</code> and <code>happywan-prime</code> directly in the browser via <a href="https://happywan.best/">happywan.best</a>. Every render displays upfront per-second credit math (8/16/32 credits per second for 480p/720p/1080p), includes synchronized dialogue and sound effects in 30+ languages at zero audio surcharge, and prints an official Model ID and Task ID receipt upon completion.</p>
+<h2>Key Guardrails Before You Render</h2>
+<ul>
+  <li><strong>No native 4K:</strong> Maximum output is 1080p (<code>2206×946</code> in 21:9).</li>
+  <li><strong>Pick keyframes OR references:</strong> A single call accepts either first/last keyframes (<a href="https://happywan.best/image-to-video">HappyWan Image to Video</a>) or up to 70 multimodal references, never both in the same request.</li>
+  <li><strong>Review full specs &amp; arena lineage:</strong> See <a href="https://happywan.best/what-is-happywan">what HappyWan is and how Black Falcon performed on Higgsfield Arena</a>.</li>
+</ul>
+<footer>Independent technical notes on long-take browser video workflows. Not affiliated with Alibaba Group or Alibaba Cloud.</footer>
+</body></html>
